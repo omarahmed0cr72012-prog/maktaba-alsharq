@@ -39,18 +39,19 @@ footer{background:var(--navy);color:#c5d3e0;padding:22px 0;font-size:14px}
 </head>
 <body>
 <div class="top"><div class="bar"><span class="logo">مكتبة الشرق</span><a href="tel:01001059449">اتصل بينا</a></div>
-<header><h1>مذكرتك جاهزة؟ اعرف من مكانك</h1><p>استعلم برقم الكارت، واحجز مذكرتك، وشوف منتجات المكتبة.</p></header></div>
+<header><h1>مذكرتك جاهزة؟ اعرف من مكانك</h1><p>اعرف مدرسينك، واحجز مذكرتك.</p></header></div>
 <nav id="nav"></nav>
 <main id="main"></main>
-<p class="note">شكل تجريبي: الأسعار وأسماء المدرسين والمذكرات مش حقيقية.</p>
+<p class="note">الأسعار تقريبية، اتأكد من المكتبة قبل الطلب.</p>
 <footer><div>مكتبة الشرق، للخدمات التعليمية والطباعة<br>للاستفسار والحجز: <span dir="ltr">01001059449</span></div></footer>
 <script>
-var data={ready:[{n:1,name:'منى أحمد',t:'أ. سامي، مذكرة العربي'},{n:2,name:'يوسف محمد',t:'أ. هدى، مذكرة الكيمياء'}],
+var data={ready:[],
 goods:[{"name": "قلم جاف", "price": 5}, {"name": "قلم رصاص", "price": 3}, {"name": "استيكة", "price": 3}, {"name": "براية", "price": 5}, {"name": "مسطرة 30 سم", "price": 7}, {"name": "كشكول 60 ورقة", "price": 15}, {"name": "كشكول 100 ورقة", "price": 25}, {"name": "كشكول سلك", "price": 35}, {"name": "كراسة", "price": 8}, {"name": "ملف شفاف", "price": 8}, {"name": "دوسيه", "price": 15}, {"name": "ألوان خشب", "price": 35}, {"name": "قلم تحديد", "price": 12}, {"name": "كوريكتور", "price": 12}, {"name": "صمغ", "price": 8}, {"name": "طباعة ورقة", "price": 1}, {"name": "تصوير ورقة", "price": 0.5}, {"name": "تغليف", "price": 10}]};
-try{data=JSON.parse(localStorage.getItem('sharq'))||data}catch(e){}
+try{data=JSON.parse(localStorage.getItem('sharq2'))||data}catch(e){}
 function wa(text){var a=document.createElement('a');a.href='https://wa.me/201001059449?text='+encodeURIComponent(text);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
-function save(){try{localStorage.setItem('sharq',JSON.stringify(data))}catch(e){}}
-var tabs={find:'مذكرتي',book:'احجز',goods:'المنتجات',admin:'صاحب المكتبة'},tab='find';
+function save(){try{localStorage.setItem('sharq2',JSON.stringify(data))}catch(e){}}
+var teachers=[{"n": "مستر مصطفى رضوان", "s": "اللغة الإنجليزية", "g": ["الأول الابتدائي", "الثاني الابتدائي", "الثالث الابتدائي", "الرابع الابتدائي", "الخامس الابتدائي", "السادس الابتدائي", "الأول الإعدادي", "الثاني الإعدادي", "الثالث الإعدادي"]}, {"n": "مستر أحمد العاطفي", "s": "اللغة الإنجليزية", "g": ["KG1", "KG2", "الأول الابتدائي", "الثاني الابتدائي", "الثالث الابتدائي", "الرابع الابتدائي", "الخامس الابتدائي", "السادس الابتدائي", "الأول الإعدادي", "الثاني الإعدادي", "الثالث الإعدادي"]}, {"n": "مستر فرج محمد", "s": "اللغة الإنجليزية", "g": ["الأول الإعدادي", "الثاني الإعدادي", "الثالث الإعدادي"]}, {"n": "مستر إسماعيل الشيخ", "s": "اللغة الفرنسية", "g": ["الأول الثانوي", "الثاني الثانوي", "الثالث الثانوي"]}, {"n": "مستر إسماعيل ربيع", "s": "عربي وعلوم ودراسات ورياضيات", "g": ["الأول الابتدائي", "الثاني الابتدائي", "الثالث الابتدائي", "الرابع الابتدائي", "الخامس الابتدائي", "السادس الابتدائي", "الأول الإعدادي"]}, {"n": "الأستاذ جمعة مصطفى", "s": "اللغة العربية", "g": ["الأول الإعدادي", "الثاني الإعدادي", "الثالث الإعدادي", "الأول الثانوي", "الثاني الثانوي", "الثالث الثانوي"]}, {"n": "الأستاذ أسامة عشري", "s": "رياضيات", "g": ["الأول الإعدادي", "الثاني الإعدادي", "الثالث الإعدادي"]}, {"n": "مس منى", "s": "تأسيس لغة عربية ورياضيات", "g": ["تأسيس"]}, {"n": "الأستاذة هالة عبد الرحمن", "s": "اللغة الإنجليزية", "g": ["الأول الابتدائي", "الثاني الابتدائي", "الثالث الابتدائي", "الرابع الابتدائي", "الخامس الابتدائي", "السادس الابتدائي"]}, {"n": "الأستاذة ندى", "s": "دراسات", "g": ["الأول الإعدادي", "الثاني الإعدادي", "الثالث الإعدادي"]}, {"n": "الأستاذة آية ميهوب", "s": "رياضيات", "g": ["الرابع الابتدائي", "الخامس الابتدائي", "السادس الابتدائي", "الأول الإعدادي", "الثاني الإعدادي", "الثالث الإعدادي"]}],picked=0;
+var tabs={teachers:'المدرسين',find:'مذكرتي',book:'احجز',admin:'صاحب المكتبة'},tab='teachers';
 var main=document.getElementById('main');
 function el(tag,text,cls,to){var e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;(to||main).appendChild(e);return e}
 function input(ph){var i=el('input');i.placeholder=ph;return i}
@@ -59,17 +60,20 @@ function draw(){
  var nav=document.getElementById('nav');nav.textContent='';
  Object.keys(tabs).filter(function(k){return k!=='admin'||location.hash==='#admin'}).forEach(function(k){el('button',tabs[k],k===tab?'on':'',nav).onclick=function(){tab=k;draw()}});
  main.textContent='';
- var h={find:['استعلم عن مذكرتك','رقم الكارت مكتوب على كارت الحجز'],book:['احجز مذكرة','اختار المستر واكتب بياناتك'],goods:['منتجات المكتبة','الأسعار تجريبية'],admin:['لوحة صاحب المكتبة','رفع المذكرات الجاهزة والمنتجات']}[tab];
+ var h={teachers:['مدرسين المكتبة','اختار المستر واضغط احجز'],find:['استعلم عن مذكرتك','رقم الكارت مكتوب على كارت الحجز'],book:['احجز مذكرة','اختار المستر واكتب بياناتك'],goods:['منتجات المكتبة','الأسعار تجريبية'],admin:['لوحة صاحب المكتبة','رفع المذكرات الجاهزة والمنتجات']}[tab];
  el('h2',h[0]);el('p',h[1],'sub');
- if(tab==='find'){
-  var i=input('اكتب رقم الكارت');i.inputMode='numeric';
-  var b=el('button','اعرف مذكرتك جاهزة ولا لأ','go'),out=el('div');
-  b.onclick=function(){out.textContent='';var f=data.ready.filter(function(x){return String(x.n)===i.value.trim()})[0];
-   var r=el('div','','row',out);el('span',f?f.name+'، '+f.t:'لسه مفيش مذكرة جاهزة للرقم ده','',r);if(f)el('b','جاهزة ✔','',r)};
+ if(tab==='teachers'){
+  var list=el('div','','shop');teachers.forEach(function(t,k){var c=el('div','','item',list);el('b',t.n,'',c);el('div',t.s,'',c);
+   el('p',t.g.join('، '),'sub',c);el('button','احجز','go',c).onclick=function(){picked=k;tab='book';draw();window.scrollTo(0,0)}});
+ }else if(tab==='find'){
+  var i=input('اكتب رقم الكارت');i.inputMode='numeric';var out=el('p','','sub');
+  el('button','اسأل على واتساب','go').onclick=function(){if(!i.value.trim()){out.textContent='اكتب رقم الكارت الأول';return}wa('عاوز أعرف مذكرتي جاهزة ولا لأ، كارت رقم '+i.value.trim())};
  }else if(tab==='book'){
-  var s=el('select');['أ. سامي، عربي','أ. هدى، كيمياء'].forEach(function(t){el('option',t,'',s)});
+  var s=el('select');teachers.forEach(function(t,k){el('option',t.n+'، '+t.s,'',s).value=k});s.value=picked;
+  var gr=el('select');function grades(){gr.textContent='';teachers[s.value].g.forEach(function(x){el('option',x,'',gr)})}
+  s.onchange=function(){picked=+s.value;grades()};grades();
   var n=input('اسم الطالب'),p=input('رقم التليفون'),g=el('button','احجز المذكرة','go'),m=el('p');
-  g.onclick=function(){if(!n.value||!p.value){m.textContent='اكتب الاسم والتليفون';return}m.textContent='ابعت الرسالة من واتساب علشان الحجز يوصل';wa('حجز مذكرة: '+s.value+'\nالطالب: '+n.value+'\nتليفون: '+p.value)};
+  g.onclick=function(){if(!n.value||!p.value){m.textContent='اكتب الاسم والتليفون';return}m.textContent='ابعت الرسالة من واتساب علشان الحجز يوصل';wa('حجز مذكرة: '+s.options[s.selectedIndex].text+'\nالصف: '+gr.value+'\nالطالب: '+n.value+'\nتليفون: '+p.value)};
  }else if(tab==='goods'){
   var grid=el('div','','shop');data.goods.forEach(function(x){var c=el('div','','item',grid);el('span',x.name,'',c);el('b',x.price+' ج','',c);el('button','اطلب على واتساب','go',c).onclick=function(){wa('عاوز أطلب: '+x.name+' ('+x.price+' ج)')}});
  }else{
@@ -80,7 +84,7 @@ function draw(){
   el('button','إضافة المنتج','go').onclick=function(){if(pn.value&&pr.value){data.goods.push({name:pn.value,price:pr.value});save();tab='goods';draw()}};
  }
 }
-window.onhashchange=function(){tab=location.hash==='#admin'?'admin':'find';draw()};
+window.onhashchange=function(){tab=location.hash==='#admin'?'admin':'teachers';draw()};
 draw();
 // الصق هنا لينكين CSV من Google Sheets
 var GOODS_CSV='',READY_CSV='';
